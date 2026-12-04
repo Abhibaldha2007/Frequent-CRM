@@ -1,0 +1,318 @@
+/* --- GLOBAL CURSOR & CARET FIX --- */
+* {
+  caret-color: transparent;
+  user-select: none;
+}
+
+input,
+textarea,
+select,
+[contenteditable="true"] {
+  caret-color: #000000 !important;
+  user-select: text !important;
+  cursor: text;
+}
+
+button,
+a,
+.crm-nav-link,
+.card-hover,
+[role="button"] {
+  cursor: pointer;
+}
+
+/* --- GLOBAL SCROLLBAR HIDE (Aakhi Website Mate) --- */
+html,
+body {
+  scrollbar-width: none; /* Firefox mate */
+  -ms-overflow-style: none; /* IE ane Edge mate */
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none; /* Chrome, Brave, Safari mate */
+}
+
+.crm-layout {
+  --bg-body: #ffffff;
+  --text-main: #000000;
+  --accent: #b084fc;
+  --border-width: 2px;
+  --radius: 8px;
+  --shadow-hard: 4px 4px 0 #000000;
+  --shadow-hover: 6px 6px 0 #000000;
+
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-body);
+  background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--text-main);
+  display: flex;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.crm-layout h1,
+.crm-layout h2,
+.crm-layout h3,
+.crm-layout h4,
+.crm-layout h5,
+.crm-layout h6,
+.brand-font,
+.stat-value {
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+/* --- SIDEBAR (FIXED & CLEAN) --- */
+.crm-sidebar {
+  width: 260px;
+  background: #ffffff;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-right: var(--border-width) solid #000000;
+  padding-top: 20px;
+  padding-bottom: 16px;
+  z-index: 1050;
+  transition: transform 0.3s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  scrollbar-width: none; /* Firefox mate scrollbar hide */
+  -ms-overflow-style: none; /* IE/Edge mate scrollbar hide */
+}
+
+/* Chrome, Brave, Safari mate scrollbar line hide */
+.crm-sidebar::-webkit-scrollbar {
+  display: none;
+}
+
+.crm-sidebar h4 {
+  margin: 0 20px 20px;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.crm-nav-link {
+  color: #000000;
+  font-weight: 600;
+  padding: 10px 18px;
+  margin: 4px 16px;
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius);
+  transition: 0.1s;
+  cursor: pointer;
+  font-size: 0.92rem;
+  display: flex;
+  align-items: center;
+}
+
+.crm-nav-link:hover,
+.crm-nav-link.active {
+  background: var(--accent);
+  border-color: #000000;
+  box-shadow: 2px 2px 0 #000000;
+  transform: translate(-1px, -1px);
+}
+
+.crm-sidebar i {
+  width: 24px;
+  margin-right: 8px;
+  text-align: center;
+}
+
+/* --- MAIN CONTENT --- */
+.crm-main {
+  margin-left: 260px;
+  width: calc(100% - 260px);
+  padding: 32px;
+  transition: all 0.3s ease-in-out;
+}
+
+/* --- TOP BAR --- */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  border: var(--border-width) solid #000000;
+  padding: 16px 24px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.search-container {
+  position: relative;
+  flex-grow: 1;
+  max-width: 400px;
+}
+
+.search-input {
+  background: #f3f4f6;
+  border: var(--border-width) solid #000000;
+  border-radius: 99px;
+  padding: 8px 16px;
+  width: 100%;
+  font-weight: 500;
+}
+
+.search-input:focus {
+  outline: none;
+  background: #ffffff;
+  box-shadow: 3px 3px 0 #000000;
+}
+
+/* --- CARDS --- */
+.card-neo {
+  background: #ffffff;
+  border: var(--border-width) solid #000000;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+  padding: 24px;
+  margin-bottom: 24px;
+  transition: 0.1s;
+}
+
+.card-hover:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-hover);
+  cursor: pointer;
+}
+
+.stat-value {
+  font-size: 2rem;
+  margin-top: 8px;
+}
+
+/* --- BUTTONS --- */
+.crm-layout .btn {
+  border-radius: var(--radius) !important;
+  border: var(--border-width) solid #000000 !important;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.85rem;
+  padding: 10px 20px;
+  box-shadow: 3px 3px 0 #000000;
+  transition: 0.1s;
+}
+
+.crm-layout .btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 #000000;
+}
+
+.crm-layout .btn-primary {
+  background: #000000;
+  color: #ffffff;
+}
+
+.crm-layout .btn-outline-primary {
+  color: #000000;
+  background: #ffffff;
+}
+
+.crm-layout .btn-outline-primary:hover {
+  background: var(--accent);
+  color: #000000;
+}
+
+/* --- PIPELINE --- */
+.pipeline-col {
+  background: #f3f4f6;
+  border: var(--border-width) solid #000000;
+  border-radius: var(--radius);
+  padding: 16px;
+  min-height: 450px;
+}
+
+.pipeline-card {
+  background: #ffffff;
+  padding: 16px;
+  border: var(--border-width) solid #000000;
+  border-radius: var(--radius);
+  box-shadow: 3px 3px 0 #000000;
+  margin-bottom: 16px;
+  transition: 0.1s;
+}
+
+.pipeline-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 #000000;
+}
+
+/* --- TABLES --- */
+.table-responsive {
+  border: var(--border-width) solid #000000;
+  border-radius: var(--radius);
+}
+
+.crm-layout .table {
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+
+.crm-layout .table thead {
+  background: #000000;
+  color: #ffffff;
+}
+
+.crm-layout .table thead th {
+  font-family: 'Space Mono', monospace;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  padding: 12px 16px;
+}
+
+.crm-layout .table td {
+  border-bottom: 1px solid #000000;
+  padding: 14px 16px;
+  vertical-align: middle;
+  font-weight: 500;
+}
+
+/* --- MODAL BACKDROP --- */
+.neo-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 16px;
+}
+
+.neo-modal-card {
+  background: #ffffff;
+  border: 2px solid #000000;
+  border-radius: 8px;
+  box-shadow: 10px 10px 0 #000000;
+  width: 100%;
+  max-width: 550px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* --- MOBILE RESPONSIVE --- */
+@media (max-width: 991.98px) {
+  .crm-sidebar {
+    transform: translateX(-100%);
+  }
+  .crm-sidebar.active {
+    transform: translateX(0);
+  }
+  .crm-main {
+    margin-left: 0;
+    width: 100%;
+    padding: 20px;
+  }
+}
